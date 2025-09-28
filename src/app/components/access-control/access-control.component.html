@@ -1,0 +1,189 @@
+<div class="access-control-container">
+    <div class="header">
+        <div class="logo">
+            Logo
+        </div>
+        <div class="search-bar">
+            <select class="category-dropdown">
+                <option>category 1</option>
+                <option>category 2</option>
+                <option>category 3</option>
+            </select>
+            <div class="search-input-container">
+                <input type="text" placeholder="search" class="search-input">
+                <button class="search-btn">
+                    <mat-icon>search</mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <div class="header-icons">
+            <span class="notification-icon">
+                <mat-icon>notifications</mat-icon>
+            </span>
+            <span class="profile-icon">
+                <mat-icon>account_circle</mat-icon>
+            </span>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="nav-item"><mat-icon>chevron_right</mat-icon></div>
+        <div class="nav-item"><mat-icon>home</mat-icon></div>
+        <div class="nav-item"><mat-icon>bar_chart</mat-icon></div>
+        <div class="nav-item"><mat-icon>assignment</mat-icon></div>
+        <div class="nav-item"><mat-icon>settings</mat-icon></div>
+    </div>
+
+    <div class="breadcumb">
+        Home > Admin > Access Control
+    </div>
+
+    <div class="main-content">
+        <h2>Main Role Level Access Control</h2>
+        <form #formRef="ngForm" (ngSubmit)="search(formRef)" novalidate>
+            <div class="search-form">
+                <div class="form-grid">
+                    <div class="search-criteria-header">
+                        <h3>Search Criteria</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Role *</label>
+                            <div class="input-with-icon">
+                                <input type="text" [(ngModel)]="searchCriteria.role" name="role" required
+                                    #role="ngModel" placeholder="Enter Role" class="form-input" />
+                                <button type="button" class="search-icon-btn">
+                                    <mat-icon>search</mat-icon>
+                                </button>
+                            </div>
+                            <div *ngIf="role.invalid && (role.touched || formSubmitted)" class="error-msg">
+                                Role is required
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Access Control Type *</label>
+                            <select [(ngModel)]="searchCriteria.accessControlType" name="accessControlType" required
+                                #accessType="ngModel" class="form-select">
+                                <option value="">Select Type</option>
+                                <option value="Field Level">Field Level</option>
+                                <option value="Record Level">Record Level</option>
+                            </select>
+                            <div *ngIf="accessType.invalid && (accessType.touched || formSubmitted)" class="error-msg">
+                                Access Control Type is required
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>Case Category *</label>
+                            <div [class.has.selections]="searchCriteria.caseCategory.length > 0">
+                                <div class="dropdown-content">
+                                    <div class="selected-tags" *ngIf="searchCriteria.caseCategory.length > 0">
+                                        <span *ngFor="let item of searchCriteria.caseCategory" class="tag">{{item}}<span
+                                                class="tag-remove"
+                                                (click)="removeItem(item, searchCriteria.caseCategory)"><mat-icon>close</mat-icon></span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <select (change)="addItem($event, searchCriteria.caseCategory)" class="inline-select"
+                                [class.with-tags]="searchCriteria.caseCategory.length > 0">
+                                <option value="">
+                                    {{ searchCriteria.caseCategory.length > 0 ? '' : 'Select Category' }}
+                                </option>
+                                    <option value="NRI">NRI</option>
+                                    <option value="Corporate">Corporate</option>
+                                    <option value="Individual">Individual</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group subcategory">
+                            <label>Case Sub-category</label>
+                            <div class="dropdown-with-tags"
+                                [class.has-selections]="searchCriteria.caseSubCategory.length > 0">
+                                <div class="dropdown-content">
+                                    <div class="selected-tags" *ngIf="searchCriteria.caseSubCategory.length > 0">
+                                        <span *ngFor="let item of searchCriteria.caseSubCategory" class="tag">
+                                            {{ item }}
+                                            <span class="tag-remove"
+                                                (click)="removeItem(item, searchCriteria.caseSubCategory)">×</span>
+                                        </span>
+                                    </div>
+                                    <select (change)="addItem($event, searchCriteria.caseSubCategory)"
+                                        class="inline-select"
+                                        [class.with-tags]="searchCriteria.caseSubCategory.length > 0">
+                                        <option value="">
+                                            {{ searchCriteria.caseSubCategory.length > 0 ? '' : 'Select Sub-category' }}
+                                        </option>
+                                        <option value="Address Update">Address Update</option>
+                                        <option value="Stop Check">Stop Check</option>
+                                        <option value="Account Closure">Account Closure</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="clear-btn" (click)="clearAll()">
+                                Clear
+                            </button>
+                            <button type="submit" class="search-btn-main">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div *ngIf="!showTable" class="no-data">
+            <div class="no-data-icon">
+                <mat-icon>search_off</mat-icon>
+            </div>
+            <div class="no-data-text">No data available</div>
+        </div>
+
+
+        <div *ngIf="showTable" class="access-controls-section">
+            <h3>Access Controls</h3>
+            <div class="table-container">
+                <table class="access-table">
+                    <thead>
+                        <tr>
+                            <th>Case Category</th>
+                            <th>Case Sub-category</th>
+                            <th>Field Name</th>
+                            <th>Access Type</th>
+                            <th>Masking Pattern</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of accessControlData">
+                            <td>{{item.caseCategory}}</td>
+                            <td>{{item.caseSubCategory}}</td>
+                            <td>{{item.fieldName}}</td>
+                            <td>{{item.accessType}}</td>
+                            <td>{{item.maskingPattern}}</td>
+                            <td>
+                                <button class="action-btn view-btn" title="View">
+                                    <mat-icon>visibility</mat-icon>
+                                </button>
+                                <button class="action-btn edit-btn" title="Edit">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

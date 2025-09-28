@@ -1,0 +1,162 @@
+.access-control-container {
+    font-family: 'Roboto' sans-serif;
+    background-color: lightgrey;
+    min-height: 100vh;
+}
+
+.header {
+    background-color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    font-weight: bold;
+    color: black;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 400px;
+}
+
+
+.category-dropdown {
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.search-input-container {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    border: 1px solid #fff;
+
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    flex: 1;
+    font-size: 14px;
+}
+
+.search-btn {
+    border: none;
+    background: transparent;
+    cursor:pointer;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.notification-icon, .profile-icon {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    /* top: 60px; */
+    height: 100vh;
+    width: 60px;
+    background-color: blue;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    gap: 20px;
+}
+
+.nav-item {
+    color: white;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.breadcumb {
+    margin-left: 80px;
+    padding-top: 20px;
+    font-size: 14px;
+}
+
+.main-content {
+    margin-left: 80px;
+    padding: 20px 40px;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-criteria-header {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.search-criteria-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.error-msg {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+}
